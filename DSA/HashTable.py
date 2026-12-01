@@ -75,3 +75,29 @@ def group_anagrams(strings):
         else:
             anagram_groups[cannonical] = [string]
     return list(anagram_groups.values())
+
+def two_sum(nums, target):
+    my_dict = {}
+    for index, i in enumerate(nums):
+        rest = target - i
+        if rest in my_dict:
+            return [my_dict[rest], index]
+        else:
+            my_dict[i] = index
+    return []
+
+def subarray_sum(nums, target):
+    if len(nums) == 0:
+        return []
+    presum = 0
+    my_dict = {}
+    for index, i in enumerate(nums):
+        if i == target:
+            return [index, index]
+        presum += i
+        if presum == target:
+            return [0, index]
+        if presum - target in my_dict:
+            return [my_dict[presum - target] + 1, index]
+        my_dict[presum] = index
+    return []
